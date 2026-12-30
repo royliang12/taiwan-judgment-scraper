@@ -172,12 +172,20 @@ pytest
 
 Tests run offline and use invented data.
 
+## Data source and intended use
+
+本工具僅為協助學術研究取得公開資料。所有裁判書均由[司法院裁判書系統](https://judgment.judicial.gov.tw/FJUD/Default_AD.aspx)公開提供，
+內容以司法院公告為準；本專案不持有、不代管、也不散布任何裁判書。整理出的表格由程式自動判讀，可能有誤，
+引用前請與原文核對，且不構成法律意見。
+
+This tool is intended for academic research. All decisions are published by, and retrieved from, the
+Judicial Yuan, whose version is authoritative. The project does not own, host or redistribute any
+decision. The structured tables are produced automatically, may contain errors, and are not legal advice.
+
 ## Disclaimer
 
-- This is an unofficial tool, written against the website's page structure at the time of development.
-  Changes to the site may break it, and long-term maintenance is not guaranteed.
-- Requests are rate limited to at least one second apart. The client stops on persistent
-  403/429 responses or a CAPTCHA and does not attempt to circumvent them. Do not lower the limit
+- This is an unofficial tool, not affiliated with or endorsed by the Judicial Yuan, written against the website's page structure at the time of development. Changes to the site may break it, and long-term maintenance is not guaranteed.
+- 403/429 responses or a CAPTCHA and does not attempt to circumvent them. Do not lower the limit
   or run several instances in parallel.
 - Decisions may contain personal data. Handle and share them in accordance with applicable
   law and research ethics, and do not commit downloaded files to a public repository.
