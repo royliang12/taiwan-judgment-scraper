@@ -1,6 +1,6 @@
 # Taiwan Judgment Scraper
 
-[![CI](https://github.com/OWNER/taiwan-judgment-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/taiwan-judgment-scraper/actions/workflows/ci.yml)
+[![CI](https://github.com/royliang12/taiwan-judgment-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/royliang12/taiwan-judgment-scraper/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
