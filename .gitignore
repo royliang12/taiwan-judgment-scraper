@@ -1,0 +1,22 @@
+# local settings and secrets
+config.yaml
+.env
+.venv/
+.vscode/
+
+# downloaded data
+output/
+
+# caches and temporary files
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+*.log
+*.tmp
+.tmp.driveupload/
+
+# macOS
+.DS_Store

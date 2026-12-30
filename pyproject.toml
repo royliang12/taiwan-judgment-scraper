@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taiwan-judgment-scraper"
+version = "0.1.0"
+description = "Batch retrieval and structuring of Taiwan Judicial Yuan court decisions"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gui-Ping Liang" }]
+requires-python = ">=3.10"
+# requirements.txt lists the same runtime packages; the run_scraper scripts install from it.
+dependencies = ["beautifulsoup4", "lxml", "pandas", "PyYAML", "requests", "tqdm"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+judgment-scraper = "judgment_scraper.__main__:main"
+
+[tool.setuptools]
+packages = ["judgment_scraper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.format]
+quote-style = "single"

@@ -1,0 +1,92 @@
+# Search configuration. Copy this file to config.yaml (run_scraper does it on first run), edit it,
+# then run step 1 (download) and step 2 (structure).
+# Court names, case types and document types are written in Chinese,
+# exactly as they appear on the Judicial Yuan website.
+# Each key is annotated with its Chinese field name.
+
+trial_limit: 3                      # 試跑篇數: cases per search; 0 downloads everything
+
+output_dir: output                  # 存放位置: where the downloaded files go
+  # Default "output" is a folder next to this file. A full path also works,
+  # e.g.  output_dir: D:\判決資料      (no double quotes around Windows paths)
+
+#------------------------------------------------------------------------------------------------------------
+
+searches:                           # 搜尋清單
+  - name: animal-protection-act      # 名稱: output folder name; must be unique
+    expected_count: 146             # 人工查詢件數: total shown by a manual search on the website
+
+    case_types: 刑事                  # 案件類別: 憲法 民事 家事 刑事 行政 懲戒; empty = all
+    courts:                          # 法院: empty = all; separate several with 、 or commas
+      # Presets (write after "courts:", combine as needed):
+      #   最高法院          Supreme Court
+      #   高等法院          High Court and its branches (6)
+      #   地方法院          District Courts (22)
+      #   最高行政法院      Supreme Administrative Court
+      #   高等行政法院      High Administrative Courts (3)
+      #   行政訴訟地方庭    Administrative District Divisions (3)
+      #   智慧財產及商業法院  IP and Commercial Court
+      #   臺灣高雄少年及家事法院  Kaohsiung Juvenile and Family Court
+      #   憲法法庭          Constitutional Court
+      #   懲戒法院          Disciplinary Court (2)
+      # Example:  courts: 最高法院、高等法院
+      # A single court also works:  courts: 臺灣臺北地方法院
+
+    date_from: 2022/01/01           # 裁判期間開始: Gregorian or ROC (107/01/01)
+    date_to: 2026/11/20             # 裁判期間結束
+
+    case_year:                       # 字號年度
+    case_code:                       # 字號字別
+    number_from:                     # 字號起號
+    number_to:                       # 字號迄號
+
+    cause:                           # 裁判案由
+    main_text: 動物保護法                # 裁判主文
+    full_text:                      # 全文內容
+
+    # Document types (裁判種類). Copy the ones you want; separate several with 、 or commas.
+    #   Common:      判決  裁定  宣示筆錄  其他文書
+    #   Less common: 宣示判決筆錄  和解筆錄  調解筆錄  裁決  決定  判例  決議
+    include_types: 判決               # 只保留裁判種類: keep only these; empty = keep all
+    exclude_types:                   # 排除裁判種類: drop these, e.g. 裁定
+    require_text:                    # 全文必須包含: drop cases whose full text lacks any of these
+    exclude_text:                    # 全文不可包含: drop cases whose full text contains any of these
+    save_html: false                 # 另存網頁檔: true also keeps the source HTML
+
+
+# -------------------------------------------------------------------------------------------------------
+  # A second search. To enable it, delete the leading "# " on each line below,
+  # then enter the total from a manual search in expected_count.
+  # All searches run one after another; add as many as needed.
+
+  # - name: animal-protection-act-district   # 名稱: must differ from the other searches
+  #   expected_count:                 # 人工查詢件數
+  #   case_types: 刑事                 # 案件類別
+  #   courts: 地方法院                  # 法院
+  #   date_from: 2022/01/01           # 裁判期間開始
+  #   date_to: 2026/11/20             # 裁判期間結束
+  #   main_text: 動物保護法              # 裁判主文
+  #   include_types: 判決              # 只保留裁判種類
+  #   exclude_types:                  # 排除裁判種類
+
+# -------------------------------------------------------------------------------------------------------
+  # Splitting by year: write one search per period, changing name and the date range.
+  # Each gets its own folder and needs its own manual count in expected_count.
+
+  # Example A: a single year
+  # - name: animal-protection-act-2025   # 名稱
+  #   expected_count:                 # 人工查詢件數: manual count for 2025 only
+  #   case_types: 刑事
+  #   date_from: 2025/01/01
+  #   date_to: 2025/12/31
+  #   main_text: 動物保護法
+  #   include_types: 判決
+
+  # Example B: a range of years (kept together in one folder)
+  # - name: animal-protection-act-2022-2024
+  #   expected_count:                 # manual count for 2022 to 2024
+  #   case_types: 刑事
+  #   date_from: 2022/01/01
+  #   date_to: 2024/12/31
+  #   main_text: 動物保護法
+  #   include_types: 判決
